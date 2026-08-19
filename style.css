@@ -1,0 +1,230 @@
+/* ===========================================================================
+   研究者個人サイト
+   方針:
+     - トップページは疎に、業績一覧は密に。役割が違うページなので密度を変える
+     - 装飾は最小限。区別は余白・字の太さ・色の3つだけで付ける
+     - 和欧混植と、長い業績タイトル・長い所属名の折り返しを最優先
+   =========================================================================== */
+
+:root {
+  --bg:     #ffffff;
+  --text:   #1b1e21;
+  --muted:  #5d6873;
+  --rule:   #e3e7eb;
+  --accent: #1f3a5f;
+  --accent-hover: #35618f;
+
+  /* 本文の測度。英語論文タイトル（中央値104字）が2行に収まる幅 */
+  --measure: 44rem;
+  --gutter: 1.25rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0 var(--gutter) 4rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+               "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+               "Yu Gothic", Meiryo, sans-serif;
+  font-size: 1rem;
+  line-height: 1.85;
+  /* 日本語の約物の余白を詰める。これが無いと括弧まわりが間延びする */
+  font-feature-settings: "palt" 1;
+  letter-spacing: 0.02em;
+  /* 長い化合物名やハイフン語が画面外にはみ出さないように */
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+
+.site-header, main, .site-footer {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* --- リンク ------------------------------------------------------------- */
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+a:hover { color: var(--accent-hover); }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus {
+  left: var(--gutter);
+  top: 0.5rem;
+  z-index: 10;
+  padding: 0.4rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+}
+
+/* --- ヘッダ ------------------------------------------------------------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  padding: 1.4rem 0 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.94rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.3rem;
+}
+.site-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  padding-bottom: 0.15rem;
+}
+.site-nav a:hover { color: var(--accent); }
+.site-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.lang-switch {
+  margin-left: auto;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--muted);
+}
+.lang-switch:hover { color: var(--accent); }
+
+/* --- 見出し ------------------------------------------------------------- */
+h1, h2, h3 { line-height: 1.45; letter-spacing: 0.01em; }
+
+h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 2.5rem 0 1.75rem;
+}
+h1.name {
+  font-size: 2rem;
+  margin: 2.75rem 0 0.75rem;
+}
+
+/* セクション見出し。トップページで使う */
+h2 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 3.25rem 0 0.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* 年見出し。h2 でも h3 でも同じ見た目にする（見出し階層を飛ばさないための措置）。
+   22件が7年にまたがるので、年の切れ目がはっきり分かることを優先する */
+.year {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin: 2.25rem 0 0.85rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--rule);
+}
+.year:first-of-type { margin-top: 0; }
+
+/* --- 所属・学位（トップページ上部） ------------------------------------- */
+.affiliation {
+  margin: 0 0 2rem;
+  font-size: 0.97rem;
+  line-height: 1.75;
+}
+.affiliation p { margin: 0.2rem 0; }
+.affiliation .degree { color: var(--muted); }
+
+.intro { margin: 0 0 2rem; }
+
+/* --- 箇条書き（Research interests / Links） ----------------------------- */
+.interests, .links {
+  padding-left: 1.35rem;
+  margin: 0.9rem 0 0;
+}
+.interests li, .links li { margin: 0.25rem 0; }
+
+/* --- 業績一覧 ----------------------------------------------------------- */
+/* 参考サイトにならい、フィールド間で文字サイズをほとんど変えない。
+   区別は色（本文色 / muted）と改行で付け、一覧としての密度を保つ */
+.pub-list { list-style: none; padding: 0; margin: 0; }
+
+.pub {
+  margin: 0 0 1.1rem;
+  line-height: 1.75;
+}
+.pub span { display: block; }
+
+.pub-title { font-weight: 600; }
+.pub-title a { text-decoration-color: var(--rule); }
+.pub-title a:hover { text-decoration-color: currentColor; }
+
+.pub-authors {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+/* 本人。<strong> で出力しているが太字にはせず下線で示す。
+   リンクと紛らわしくならないよう、下線は細く・本文から離して引く */
+.pub-authors .self {
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.pub-venue {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.pub-venue em { font-style: italic; color: var(--text); }
+
+.more { margin-top: 1.25rem; font-size: 0.95rem; }
+
+/* --- フッタ ------------------------------------------------------------- */
+.site-footer {
+  margin-top: 4.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+.site-footer p { margin: 0.15rem 0; }
+
+/* --- 狭い画面 ----------------------------------------------------------- */
+@media (max-width: 32rem) {
+  :root { --gutter: 1rem; }
+  body { line-height: 1.8; }
+  h1.name { font-size: 1.65rem; margin-top: 2rem; }
+  h1 { font-size: 1.4rem; margin: 2rem 0 1.4rem; }
+  h2 { font-size: 1.02rem; margin-top: 2.5rem; }
+  .site-header { font-size: 0.9rem; padding: 1.1rem 0 0.85rem; }
+  .site-nav { gap: 0 1rem; }
+  .affiliation { font-size: 0.93rem; }
+  .pub-authors, .pub-venue { font-size: 0.9rem; }
+}
+
+/* --- 印刷 --------------------------------------------------------------- */
+@media print {
+  :root { --text: #000; --muted: #333; --rule: #ccc; --accent: #000; }
+  body { padding: 0; font-size: 10.5pt; line-height: 1.6; }
+  .site-nav, .lang-switch, .skip-link, .more { display: none; }
+  a { text-decoration: none; }
+  .pub, .year, h2 { break-inside: avoid; }
+}
